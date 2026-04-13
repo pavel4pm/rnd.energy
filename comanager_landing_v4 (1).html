@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoManager — Business Growth Partner</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Manrope:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F5F0;--s1:#FFFFFF;--s2:#F0EDE6;
+  --text:#1A1814;--muted:#6B6660;--muted2:#AAA49C;
+  --gold:#8B6914;--gold-bg:#F5EDD6;--gold-border:#D4B96A;
+  --green:#2D6E4E;--green-bg:#EAF3EC;--green-border:#7DBE96;
+  --red:#8B2A2A;--red-bg:#F5E8E8;--red-border:#D47A7A;
+  --border:rgba(26,24,20,0.1);--border2:rgba(26,24,20,0.06)
+}
+body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;font-size:15px;line-height:1.75}
+.lang-toggle{position:fixed;top:18px;right:18px;z-index:100;display:flex;gap:5px}
+.lang-toggle button{background:var(--s1);border:0.5px solid var(--border);color:var(--muted);padding:5px 13px;border-radius:20px;cursor:pointer;font-family:inherit;font-size:11px;font-weight:600;letter-spacing:1px;transition:all .2s}
+.lang-toggle button.on{background:var(--gold);color:#FFF;border-color:var(--gold)}
+.ru,.en{display:none}
+section{padding:72px 24px;max-width:860px;margin:0 auto}
+.hr{border:none;border-top:0.5px solid var(--border)}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+.eyebrow-green{font-size:10px;font-weight:600;letter-spacing:4px;color:var(--green);text-transform:uppercase;margin-bottom:20px}
+.eyebrow-red{font-size:10px;font-weight:600;letter-spacing:4px;color:var(--red);text-transform:uppercase;margin-bottom:20px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-height:1.12;margin-bottom:24px;color:var(--text)}
+h1 em{font-style:italic;color:var(--gold)}
+h2{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,34px);line-height:1.18;margin-bottom:16px;color:var(--text)}
+h2 em{font-style:italic;color:var(--gold)}
+.lead{font-size:16px;color:var(--muted);line-height:1.85;font-weight:300;margin-bottom:32px;max-width:620px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn-g{background:var(--gold);color:#FFF;border:none;padding:13px 28px;border-radius:3px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .2s}
+.btn-g:hover{opacity:.82}
+.btn-o{background:transparent;color:var(--text);border:0.5px solid var(--border);padding:13px 28px;border-radius:3px;font-family:inherit;font-size:13px;cursor:pointer;transition:all .2s}
+.btn-o:hover{border-color:var(--gold);color:var(--gold)}
+.fomo-competitor{background:var(--red-bg);border:0.5px solid var(--red-border);border-radius:4px;padding:28px 32px;margin:32px 0}
+.fomo-competitor .fc-label{font-size:10px;font-weight:600;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-bottom:16px}
+.competitor-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.comp-card{background:var(--s1);border:0.5px solid var(--red-border);border-radius:3px;padding:16px 18px}
+.comp-card .cc-sector{font-size:10px;font-weight:600;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:8px}
+.comp-card .cc-fact{font-size:13px;color:var(--muted);line-height:1.65}
+.comp-card strong{color:var(--text)}
+.steps{margin-top:32px;display:flex;flex-direction:column;gap:0}
+.step{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:24px 0;border-bottom:0.5px solid var(--border2)}
+.step:last-child{border-bottom:none}
+.step-num{width:40px;height:40px;border-radius:50%;background:var(--gold-bg);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);font-weight:700;flex-shrink:0;margin-top:2px}
+.step-title{font-weight:600;font-size:15px;color:var(--text);margin-bottom:6px}
+.step-body{font-size:13px;color:var(--muted);line-height:1.75}
+.ai-rule{background:var(--green-bg);border:0.5px solid var(--green-border);border-left:2px solid var(--green);border-radius:3px;padding:22px 26px;margin:32px 0}
+.ai-rule p{font-size:14px;color:var(--muted);line-height:1.8}
+.ai-rule strong{color:var(--text)}
+.raffle{background:var(--gold-bg);border:1.5px solid var(--gold-border);border-radius:6px;overflow:hidden;margin-top:36px}
+.raffle-top{padding:24px 28px;border-bottom:0.5px solid var(--gold-border);display:flex;align-items:center;gap:20px}
+.raffle-icon{font-size:36px;flex-shrink:0}
+.raffle-top h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--text);margin-bottom:4px}
+.raffle-top p{font-size:13px;color:var(--muted);line-height:1.6}
+.raffle-body{padding:20px 28px;background:var(--s1)}
+.raffle-prize{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+.price-was{font-family:'Playfair Display',serif;font-size:22px;color:var(--muted2);text-decoration:line-through}
+.price-win{font-family:'Playfair Display',serif;font-size:38px;color:var(--gold);font-weight:700}
+.price-pct{background:var(--red-bg);color:var(--red);font-size:12px;font-weight:600;padding:4px 10px;border-radius:2px;letter-spacing:1px}
+.raffle-terms{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.raffle-terms strong{color:var(--text)}
+.countdown{display:flex;gap:12px;margin-bottom:20px}
+.cd-unit{background:var(--gold-bg);border:0.5px solid var(--gold-border);border-radius:3px;padding:10px 14px;text-align:center;min-width:56px}
+.cd-num{font-family:'Playfair Display',serif;font-size:24px;color:var(--gold);line-height:1}
+.cd-label{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.tc{background:var(--s1);border:0.5px solid var(--border);border-radius:3px;padding:20px}
+.tc-role{font-size:10px;font-weight:600;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:8px}
+.tc-name{font-weight:600;font-size:15px;color:var(--text);margin-bottom:6px}
+.tc-desc{font-size:12px;color:var(--muted);line-height:1.7}
+.contact-s{text-align:center;padding:72px 24px;background:var(--s2)}
+a.email-link{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold);text-decoration:none;border-bottom:0.5px solid var(--gold-border);padding-bottom:2px}
+@media(max-width:600px){.competitor-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="lang-toggle">
+  <button class="on" onclick="setLang('ru')">RU</button>
+  <button onclick="setLang('en')">EN</button>
+</div>
+
+<section style="padding-top:90px">
+  <div class="ru">
+    <div class="eyebrow">CoManager · R&D Energy · Барселона</div>
+    <h1>Ваши конкуренты<br>уже <em>работают иначе.</em></h1>
+    <p class="lead">Компании которые внедрили AI в управление — принимают решения быстрее, тратят меньше на операционку и масштабируются дешевле. Диагностика — первый шаг который делают все кто хочет не отстать.</p>
+  </div>
+  <div class="en">
+    <div class="eyebrow">CoManager · R&D Energy · Barcelona</div>
+    <h1>Your competitors<br>already <em>operate differently.</em></h1>
+    <p class="lead">Companies that have embedded AI in their management make decisions faster, spend less on operations and scale cheaper. A diagnostic is the first step every company takes that wants to stay in the game.</p>
+  </div>
+  <div class="ctas">
+    <button class="btn-g ru" onclick="alert('Форма заявки — в разработке')">Участвовать в розыгрыше</button>
+    <button class="btn-g en" style="display:none" onclick="alert('Application form — coming soon')">Enter the draw</button>
+    <button class="btn-o ru" onclick="window.location.href='mailto:pavel@rnd.energy'">Как это работает</button>
+    <button class="btn-o en" style="display:none" onclick="window.location.href='mailto:pavel@rnd.energy'">How it works</button>
+  </div>
+</section>
+
+<hr class="hr">
+
+<section>
+  <div class="ru">
+    <div class="eyebrow-red">Что происходит прямо сейчас</div>
+    <h2>Пока вы читаете это —<br>конкуренты <em>уже внедряют.</em></h2>
+    <p class="lead">Это не абстрактное будущее. Компании в вашей отрасли уже используют AI для анализа клиентов, автоматизации операций и прогнозирования. Разрыв растёт каждый месяц.</p>
+  </div>
+  <div class="en">
+    <div class="eyebrow-red">What is happening right now</div>
+    <h2>While you read this —<br>competitors are <em>already implementing.</em></h2>
+    <p class="lead">This isn't abstract future. Companies in your sector are already using AI to analyse customers, automate operations and forecast growth. The gap grows every month.</p>
+  </div>
+  <div class="fomo-competitor">
+    <div class="fc-label ru">Примеры из рынка</div>
+    <div class="fc-label en">Market examples</div>
+    <div class="competitor-grid">
+      <div class="comp-card">
+        <div class="cc-sector ru">Строительство и монтаж</div>
+        <div class="cc-sector en">Construction & installation</div>
+        <p class="cc-fact ru">Компании в Германии и Нидерландах используют AI для анализа звонков — <strong>автоматически выявляют риск отмены</strong> до того как клиент пожаловался.</p>
+        <p class="cc-fact en">Companies in Germany and Netherlands use AI to analyse client calls — <strong>automatically flagging cancellation risk</strong> before the client even complains.</p>
+      </div>
+      <div class="comp-card">
+        <div class="cc-sector ru">Энергетика / солнечные панели</div>
+        <div class="cc-sector en">Energy / solar</div>
+        <p class="cc-fact ru">Операторы в Великобритании и Франции внедрили единый дашборд заказов — <strong>время реакции на инцидент сократилось в 3–4 раза.</strong></p>
+        <p class="cc-fact en">Operators in UK and France deployed unified order dashboards — <strong>incident response time dropped 3–4x.</strong></p>
+      </div>
+      <div class="comp-card">
+        <div class="cc-sector ru">B2B услуги</div>
+        <div class="cc-sector en">B2B services</div>
+        <p class="cc-fact ru">Сервисные компании 50–150 человек используют AI-агентов — <strong>экономят 8–12 часов в неделю на человека.</strong></p>
+        <p class="cc-fact en">Service companies of 50–150 people use AI agents — <strong>saving 8–12 hours per person per week.</strong></p>
+      </div>
+      <div class="comp-card">
+        <div class="cc-sector ru">Управление и финансы</div>
+        <div class="cc-sector en">Management & finance</div>
+        <p class="cc-fact ru">Компании с AI cashflow-прогнозом принимают решения на <strong>14–30 дней раньше</strong> конкурентов.</p>
+        <p class="cc-fact en">Companies with AI cashflow forecasting make decisions <strong>14–30 days earlier</strong> than competitors.</p>
+      </div>
+    </div>
+  </div>
+  <div class="ai-rule">
+    <p class="ru"><strong>Важно понимать:</strong> AI не внедряется в хаос — он умножает то что уже есть. Правильная последовательность: сначала диагностика и структура, потом AI сверху. Именно так мы работаем.</p>
+    <p class="en"><strong>Important to understand:</strong> AI doesn't fix chaos — it multiplies what already exists. The right sequence: diagnostic and structure first, AI on top second. That's exactly how we work.</p>
+  </div>
+</section>
+
+<hr class="hr">
+
+<section>
+  <div class="ru">
+    <div class="eyebrow">Как мы работаем</div>
+    <h2>Три шага которые<br>делают <em>все зрелые компании.</em></h2>
+    <p class="lead">Не разовый проект — а стандартный путь роста. Каждый шаг даёт конкретный результат.</p>
+  </div>
+  <div class="en">
+    <div class="eyebrow">How we work</div>
+    <h2>Three steps every<br><em>mature company</em> takes.</h2>
+    <p class="lead">Not a one-off project — a standard growth path. Each step delivers a concrete result.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title ru">Диагностика — делаем бизнес читаемым</div>
+        <div class="step-title en">Diagnostic — make the business readable</div>
+        <p class="step-body ru">Описываем процессы, выявляем где деньги и скорость, строим AI-модель компании. Результат: карта бизнеса и приоритеты. Это делают все компании которые хотят расти осознанно.</p>
+        <p class="step-body en">We map processes, identify where money and velocity are lost, build an AI model of the company. Output: business map and priorities. Every company that wants to grow deliberately does this.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title ru">Оптимизация — усиливаем то что работает</div>
+        <div class="step-title en">Optimisation — amplify what works</div>
+        <p class="step-body ru">Убираем лишнее, настраиваем управление, внедряем систему целей OKR и CoManager. Бизнес начинает управляться данными, а не интуицией.</p>
+        <p class="step-body en">Remove friction, set up management, implement OKR system and CoManager. The business starts running on data, not gut feel.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title ru">AI и автоматизация — умножаем результат</div>
+        <div class="step-title en">AI and automation — multiply the result</div>
+        <p class="step-body ru">Когда структура есть — встраиваем AI-агентов: анализ звонков, воронка, прогноз, дашборды. Это то что делает компанию на порядок эффективнее конкурентов.</p>
+        <p class="step-body en">Once structure exists — we embed AI agents: call analysis, funnel, forecasting, dashboards. This is what makes a company an order of magnitude more efficient than competitors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<section>
+  <div class="ru">
+    <div class="eyebrow">Входная точка</div>
+    <h2>Розыгрыш диагностики.<br><em>Раз в месяц.</em></h2>
+    <p class="lead">Каждый месяц мы разыгрываем одну полную диагностику бизнеса с гигантской скидкой. Победитель получает тот же результат — за символическую цену.</p>
+  </div>
+  <div class="en">
+    <div class="eyebrow">Entry point</div>
+    <h2>Monthly diagnostic draw.<br><em>Once a month.</em></h2>
+    <p class="lead">Every month we draw one full business diagnostic at a massive discount. The winner gets the same result — at a symbolic price.</p>
+  </div>
+  <div class="raffle">
+    <div class="raffle-top">
+      <div class="raffle-icon">🎯</div>
+      <div>
+        <h3 class="ru">Диагностика бизнеса — ежемесячный розыгрыш</h3>
+        <h3 class="en">Business Diagnostic — monthly draw</h3>
+        <p class="ru">Один победитель каждый месяц. Полный объём работы. Реальный результат.</p>
+        <p class="en">One winner every month. Full scope of work. Real result.</p>
+      </div>
+    </div>
+    <div class="raffle-body">
+      <div class="raffle-prize">
+        <div class="price-was">€2 500</div>
+        <div class="price-win">€800</div>
+        <div class="price-pct">−68%</div>
+      </div>
+      <p class="raffle-terms ru">Победитель получает: <strong>карту компании, анализ точек роста, AI-модель в CoManager, роадмап приоритетов и финальную презентацию.</strong> Та же команда, тот же объём — за €800 вместо €2500. Участие бесплатное.</p>
+      <p class="raffle-terms en">Winner receives: <strong>company map, growth analysis, AI model in CoManager, priority roadmap and final presentation.</strong> Same team, same scope — €800 instead of €2500. Free entry.</p>
+      <p style="font-size:11px;font-weight:600;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:10px" class="ru">До следующего розыгрыша</p>
+      <p style="font-size:11px;font-weight:600;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:10px" class="en">Next draw in</p>
+      <div class="countdown">
+        <div class="cd-unit"><div class="cd-num" id="cd-d">--</div><div class="cd-label ru">дней</div><div class="cd-label en" style="display:none">days</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-h">--</div><div class="cd-label ru">часов</div><div class="cd-label en" style="display:none">hours</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-m">--</div><div class="cd-label ru">минут</div><div class="cd-label en" style="display:none">min</div></div>
+      </div>
+      <button class="btn-g" style="width:100%" onclick="window.location.href='mailto:pavel@rnd.energy?subject=Заявка на розыгрыш диагностики CoManager'">Подать заявку на розыгрыш</button>
+      <p style="font-size:11px;color:var(--muted2);text-align:center;margin-top:10px" class="ru">Заявка бесплатная · Без обязательств · Победитель получает письмо в первый день следующего месяца</p>
+      <p style="font-size:11px;color:var(--muted2);text-align:center;margin-top:10px" class="en">Free entry · No commitment · Winner notified on the first day of next month</p>
+    </div>
+  </div>
+  <div style="background:var(--s1);border:0.5px solid var(--border);border-radius:3px;padding:20px 24px;margin-top:16px">
+    <p style="font-size:13px;color:var(--muted)" class="ru">Не хотите ждать? Можно заказать диагностику напрямую по полной цене <strong style="color:var(--text)">€2 500</strong> — начнём на этой неделе.</p>
+    <p style="font-size:13px;color:var(--muted)" class="en">Don't want to wait? Order the diagnostic directly at <strong style="color:var(--text)">€2 500</strong> — we start this week.</p>
+  </div>
+</section>
+
+<hr class="hr">
+
+<section>
+  <div class="ru"><div class="eyebrow">Команда</div><h2>Три компетенции.<br><em>Одна команда.</em></h2></div>
+  <div class="en"><div class="eyebrow">Team</div><h2>Three competencies.<br><em>One team.</em></h2></div>
+  <div class="team-grid">
+    <div class="tc">
+      <div class="tc-role ru">Партнёр · Стратегия</div><div class="tc-role en">Partner · Strategy</div>
+      <div class="tc-name">Pavel Mihutski</div>
+      <p class="tc-desc ru">Системное мышление, AI-архитектура, стратегия роста. Строит CoManager — AI-слой управления для растущих компаний.</p>
+      <p class="tc-desc en">Systems thinking, AI architecture, growth strategy. Building CoManager — the AI management layer for growing companies.</p>
+    </div>
+    <div class="tc">
+      <div class="tc-role ru">Бизнес-аналитик</div><div class="tc-role en">Business analyst</div>
+      <div class="tc-name">Elena</div>
+      <p class="tc-desc ru">Аудит процессов, описание структуры, бизнес-кейсы. Операционная трансформация — от карты до внедрения.</p>
+      <p class="tc-desc en">Process audit, structural mapping, business cases. Operational transformation from map to implementation.</p>
+    </div>
+    <div class="tc">
+      <div class="tc-role ru">Data · AI · Дашборды</div><div class="tc-role en">Data · AI · Dashboards</div>
+      <div class="tc-name">Alexander Kudriavtsev</div>
+      <p class="tc-desc ru">10 лет аналитики в Badoo, MY.GAMES. BI-дашборды, AI-автоматизация, интеграция систем.</p>
+      <p class="tc-desc en">10 years analytics at Badoo, MY.GAMES. BI dashboards, AI automation, system integrations.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<div class="contact-s">
+  <h2 class="ru" style="font-family:'Playfair Display',serif;margin-bottom:12px">Готовы поговорить?</h2>
+  <h2 class="en" style="font-family:'Playfair Display',serif;margin-bottom:12px">Ready to talk?</h2>
+  <p class="ru" style="color:var(--muted);margin-bottom:28px">20 минут. Без обязательств.</p>
+  <p class="en" style="color:var(--muted);margin-bottom:28px">20 minutes. No commitments.</p>
+  <div style="margin-bottom:20px"><a href="mailto:pavel@rnd.energy" class="email-link">pavel@rnd.energy</a></div>
+  <button class="btn-g ru" onclick="window.location.href='mailto:pavel@rnd.energy?subject=Звонок с CoManager'">Записаться на звонок</button>
+  <button class="btn-g en" style="display:none" onclick="window.location.href='mailto:pavel@rnd.energy?subject=CoManager call'">Book a call</button>
+</div>
+
+<script>
+function setLang(l){
+  document.querySelectorAll('.ru,.en').forEach(e=>{
+    e.style.display=e.classList.contains(l)?'block':'none'
+  });
+  document.querySelectorAll('.lang-toggle button').forEach(b=>{
+    b.classList.toggle('on',b.textContent===l.toUpperCase())
+  });
+  document.querySelectorAll('.cd-label.ru,.cd-label.en').forEach(e=>{
+    e.style.display=e.classList.contains(l)?'block':'none'
+  });
+  ['btn-g','btn-o'].forEach(cls=>{
+    document.querySelectorAll('.'+cls+'.ru,.'+cls+'.en').forEach(e=>{
+      if(!e.classList.contains('ru')&&!e.classList.contains('en')) return;
+      e.style.display=e.classList.contains(l)?'inline-block':'none'
+    });
+  });
+}
+function startCountdown(){
+  const end=new Date();
+  end.setDate(1);end.setMonth(end.getMonth()+1);end.setHours(0,0,0,0);
+  function tick(){
+    const diff=end-new Date();
+    if(diff<=0) return;
+    document.getElementById('cd-d').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+    document.getElementById('cd-h').textContent=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+    document.getElementById('cd-m').textContent=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  }
+  tick();setInterval(tick,1000);
+}
+setLang('ru');
+startCountdown();
+</script>
+</body>
+</html>
